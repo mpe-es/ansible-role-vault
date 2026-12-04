@@ -106,6 +106,7 @@ check_unit () {
   fi
   local bad
   bad="$(grep -E '^Environment=' "$WORK/unit" | grep -v -E '^Environment=[A-Z][A-Z0-9_]*=[^ #]+$' || true)"
+  bad+="$(grep -E '^Environment=[A-Z][A-Z0-9_]*=.*[A-Z][A-Z0-9_]*=' "$WORK/unit" || true)"
   if [ -n "$bad" ]; then
     echo "FAIL: unit $label -- Environment line carries more than one value: $bad"; fail=1; return
   fi
