@@ -5,7 +5,7 @@
 # Classification: UNCLASSIFIED
 ###############################################################################
 
-{#- HCL BOOLEANS, normalized in one place. `{{ x | lower }}` renders the STRING "yes"
+{# HCL BOOLEANS, normalized in one place. `{{ x | lower }}` renders the STRING "yes"
     as `= yes`, which is not an HCL boolean literal, so an input the argument spec
     accepts produced invalid configuration. This was never only the mTLS flag: ui,
     disable_mlock, disable_performance_standby, generate_key and tls_disable_client_certs

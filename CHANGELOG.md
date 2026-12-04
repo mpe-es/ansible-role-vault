@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **`vault.env` and `vault-unseal.service` rendered two variables on one line.** A
+  `{#-` comment opener stripped the newline that ends the `VAULT_CACERT=` line in
+  `vault.env` and the `VAULT_ADDR=` line in the unseal unit. In `vault.env` the next
+  variable was glued onto the CA path (`DBUS_SESSION_BUS_ADDRESS`, or
+  `VAULT_CLIENT_CERT` with client certificates on), so `retry_join` could not load
+  the CA and no follower ever joined a Raft cluster. In the unseal unit, with
+  `vault_tls_require_client_cert` true, `VAULT_ADDR` absorbed the next `Environment=`
+  directive, so boot-time auto-unseal could not reach Vault; with it false, systemd
+  ignored the glued comment words and auto-unseal was unaffected. `vault.hcl.j2` had
+  the same `{#-` opener after its header banner (two comment lines joined, harmless);
+  `tests/assert-no-whitespace-glue.sh` now refuses the class in every template. Found on a 3-node RHEL 9.9 bring-up. `tests/render-env-lines-test.sh`
+  renders both files in every client-certificate and HSM-PIN combination and asserts
+  one exact assignment per line.
+
 ### Added
 
 - **Vault Raft HA: the role now stands a cluster up, where before it configured nodes
