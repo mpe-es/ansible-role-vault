@@ -1,10 +1,8 @@
 #!/usr/bin/env bash
 ###############################################################################
 # Filename: tests/render-env-lines-test.sh
-# Role: ansible-role-vault
 # Summary: vault.env and the vault-unseal unit render one assignment per line
 #   with exact values, in every combination of client certificates and HSM PIN.
-# Usage: bash tests/render-env-lines-test.sh
 # Classification: UNCLASSIFIED
 ###############################################################################
 set -uo pipefail
