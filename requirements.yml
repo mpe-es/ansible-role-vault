@@ -28,7 +28,7 @@ collections:
   # SELinux file context management (community.general.sefcontext)
   # Required for: tasks/system.yml
   - name: community.general
-    version: "14.0.1"
+    version: "14.1.0"
 
   # HashiCorp Vault modules and lookup plugins
   # Required for: post-install Vault initialization and configuration
