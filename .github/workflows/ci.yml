@@ -3,7 +3,7 @@
 # Filename: .github/workflows/ci.yml
 # Role: ansible-role-vault
 # Summary: Continuous Integration workflow for linting and testing
-# Last Updated: 16 Nov 2026
+# Last Updated: 24 Dec 2026
 # Classification: UNCLASSIFIED
 ###############################################################################
 name: CI
@@ -138,8 +138,8 @@ jobs:
           echo "${SHELLCHECK_SHA256}  $RUNNER_TEMP/$tarball" | sha256sum -c -
           tar -xJf "$RUNNER_TEMP/$tarball" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/shellcheck-${SHELLCHECK_VERSION}" >> "$GITHUB_PATH"
-          "$RUNNER_TEMP/shellcheck-${SHELLCHECK_VERSION}/shellcheck" --version \
-            | grep -qx "version: ${SHELLCHECK_VERSION#v}"
+          installed="$("$RUNNER_TEMP/shellcheck-${SHELLCHECK_VERSION}/shellcheck" --version)"
+          grep -qx "version: ${SHELLCHECK_VERSION#v}" <<<"$installed"
 
       - name: Run shellcheck on every shell script in the repository
         run: |
@@ -565,7 +565,7 @@ jobs:
           if podman exec vault-el test -f /etc/vault.d/vault.env; then
             echo "FAIL: --check did not take effect (vault.env exists) — molecule did not forward --check; restore the ansible-playbook fallback"; exit 1
           fi
-          if printf '%s' "$out" | grep -q 'S3NTINEL-hsm-pin'; then
+          if grep -q 'S3NTINEL-hsm-pin' <<<"$out"; then
             echo "FAIL: PIN leaked into --check --diff output"; exit 1
           fi
           echo "ok: --check took effect (vault.env absent) and no PIN in diff"

@@ -83,13 +83,13 @@ EOF
     out="$(ANSIBLE_ROLES_PATH="$WORK/roles" ansible-playbook "$WORK/case.yml" 2>&1)"; rc=$?
   fi
   if [ "$3" = "fail" ]; then
-    if [ "$rc" -ne 0 ] && printf '%s' "$out" | grep -q 'Refusing to initialize Vault'; then
+    if [ "$rc" -ne 0 ] && grep -q 'Refusing to initialize Vault' <<<"$out"; then
       echo "ok: $1 -> refused, with the #94 message"
     else
       echo "FAIL: $1 -> expected refusal (rc=$rc)"; printf '%s\n' "$out" | tail -6; fail=1
     fi
   else
-    if [ "$rc" -eq 0 ] && printf '%s' "$out" | grep -q 'survives this controller'; then
+    if [ "$rc" -eq 0 ] && grep -q 'survives this controller' <<<"$out"; then
       echo "ok: $1 -> accepted"
     else
       echo "FAIL: $1 -> expected acceptance (rc=$rc)"; printf '%s\n' "$out" | tail -6; fail=1
