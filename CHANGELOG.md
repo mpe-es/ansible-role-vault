@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **`grep -q` no longer reads from a pipe in `ci.yml` or the init-capture durability
+  test.** Under `pipefail`, `grep -q` exiting on its first match can kill the writer
+  with SIGPIPE, so a match reports as a failure. The HSM PIN leak check did not set
+  `pipefail` and was unaffected, but adding it could have hidden a leak. shellcheck
+  0.12.0 reports the pattern as SC2337.
+
 - **`vault.env` and `vault-unseal.service` rendered two variables on one line.** A
   `{#-` comment opener stripped the newline that ends the `VAULT_CACERT=` line in
   `vault.env` and the `VAULT_ADDR=` line in the unseal unit. In `vault.env` the next
